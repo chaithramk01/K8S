@@ -1,0 +1,98 @@
+MINIKUBE
+To create minikube 
+as a prerequisites  we need to install docker and kubectl 
+kubectl controls the Kubernetes cluster manager
+kubectl looks for a file named config in the $HOME/.kube directory.
+
+sudo apt update
+
+#####Install kubectl on Ubuntu 20.04 LTS########
+
+curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl
+
+chmod +x ./kubectl
+
+sudo mv ./kubectl /usr/local/bin/kubectl
+
+kubectl version
+
+###### Install Docker on Ubuntu 20.04 LTS ###########
+
+sudo apt-get install docker.io -y
+
+sudo systemctl status docker
+
+sudo usermod -aG docker $USER && newgrp docker
+
+############ Download and Install Minikube on Ubuntu 20.04 LTS ##############
+
+curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+
+chmod +x minikube
+
+sudo mv minikube /usr/local/bin/
+
+minikube version
+
+sudo minikube start --vm-driver=none --wait=false
+
+Error:
+
+minikube v1.24.0 on Ubuntu 20.04 (xen/amd64)
+Using the none driver based on user configuration
+X Exiting due to GUEST_MISSING_CONNTRACK: Sorry, Kubernetes 1.22.3 requires conntrack to be installed in root's path
+
+Solution:
+
+sudo apt-get install -y conntrack
+
+minikube start --vm-driver=none
+
+minikube status
+
+kubectl cluster-info
+
+kubectl config view
+
+
+
+kubectl get po -A
+NAMESPACE     NAME                               READY   STATUS    RESTARTS        AGE
+kube-system   coredns-674b8bbfcf-zcnl4           1/1     Running   0               10m
+kube-system   etcd-minikube                      1/1     Running   0               10m
+kube-system   kube-apiserver-minikube            1/1     Running   0               10m
+kube-system   kube-controller-manager-minikube   1/1     Running   0               10m
+kube-system   kube-proxy-tjxt5                   1/1     Running   0               10m
+kube-system   kube-scheduler-minikube            1/1     Running   0               10m
+kube-system   storage-provisioner                1/1     Running   1 (9m55s ago)   10m
+
+ minikube kubectl -- get po -A
+    > kubectl.sha256:  64 B / 64 B [-------------------------] 100.00% ? p/s 0s
+    > kubectl:  57.34 MiB / 57.34 MiB [----------] 100.00% 252.74 MiB p/s 400ms
+NAMESPACE     NAME                               READY   STATUS    RESTARTS      AGE
+kube-system   coredns-674b8bbfcf-zcnl4           1/1     Running   0             11m
+kube-system   etcd-minikube                      1/1     Running   0             11m
+kube-system   kube-apiserver-minikube            1/1     Running   0             11m
+kube-system   kube-controller-manager-minikube   1/1     Running   0             11m
+kube-system   kube-proxy-tjxt5                   1/1     Running   0             11m
+kube-system   kube-scheduler-minikube            1/1     Running   0             11m
+kube-system   storage-provisioner                1/1     Running   1 (10m ago)   11m
+
+
+alias kubectl="minikube kubectl --"
+
+ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+kubectl cluster-info
+Kubernetes control plane is running at https://192.168.49.2:8443
+CoreDNS is running at https://192.168.49.2:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+minikube stop
+minikube delete
